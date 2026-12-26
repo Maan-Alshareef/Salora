@@ -11,7 +11,9 @@ flutter run --dart-define=SALORA_API_URL=http://10.0.2.2:8000/api
 
 ## التشغيل على جهاز حقيقي
 
-استبدل `192.168.1.10` بعنوان الجهاز الذي يشغّل Laravel داخل الشبكة المحلية:
+عند توصيل جهاز Android عبر USB نفّذ `adb reverse tcp:8000 tcp:8000` ثم `flutter run` باستخدام إعداد الخادم المحلي الافتراضي.
+
+للتجربة عبر شبكة Wi-Fi محلية موثوقة، شغّل خادم Laravel على عنوان الشبكة المحلي الخاص بالحاسوب. استبدل `192.168.1.10` بعنوان الجهاز الذي يشغّل Laravel داخل الشبكة المحلية:
 
 ```bash
 flutter run --dart-define=SALORA_API_URL=http://192.168.1.10:8000/api
@@ -37,3 +39,5 @@ flutter test
 - Events، Todo Lists، Bookings، Reviews، Complaints وNotifications تُحمّل من الخادم.
 - `applicationId` هو `com.salora.university`.
 - بناء Release موقّع يتطلب ملف `android/key.properties` وKeystore خاصاً بك؛ لا تضعهما في Git.
+
+[دليل تشغيل Salora بالكامل](../README.md)

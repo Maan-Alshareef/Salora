@@ -21,12 +21,12 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-أنشئ قاعدة MySQL باسم `salora_db`، ثم عدّل بيانات الاتصال في `.env` ونفّذ:
+أنشئ قاعدة MySQL محلية فارغة باسم `salora_db`، ثم عدّل بيانات الاتصال في `.env` ونفّذ:
 
 ```bash
-php artisan migrate:fresh --seed
+php artisan migrate --seed
 php artisan storage:link
-php artisan serve --host=0.0.0.0 --port=8000
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
 فحص الصحة:
@@ -65,5 +65,7 @@ php artisan test
 ## ملاحظات النطاق
 
 - الدفع الحالي هو `manual_transfer` مع مراجعة إثبات الدفع، وليس بوابة بطاقات حقيقية.
-- OTP مربوط فعلياً بالبريد لتوثيق الحساب واستعادة كلمة المرور. راجع `docs/EMAIL_OTP_SETUP_AR.md`. ولا يظهر الرمز في استجابة API إلا إذا تم تفعيل `OTP_EXPOSE_IN_LOCAL=true` في بيئة محلية خاضعة للرقابة.
-- Push Notifications، Real-time collaboration، Print-shop network و2FA خارج نطاق النسخة الجامعية الحالية.
+- OTP مربوط فعلياً بالبريد لتوثيق الحساب واستعادة كلمة المرور. راجع [إعداد البريد](docs/EMAIL_OTP_SETUP_AR.md). ولا يظهر الرمز في استجابة API إلا إذا تم تفعيل `OTP_EXPOSE_IN_LOCAL=true` في بيئة محلية خاضعة للرقابة.
+- لتجهيز إشعارات Firebase راجع [إعداد الخادم](FIREBASE_SERVER_SETUP.txt) و[إشعارات الحجوزات](SALORA_BOOKING_PUSH_SETUP.txt).
+
+[دليل تشغيل Salora بالكامل](../README.md)

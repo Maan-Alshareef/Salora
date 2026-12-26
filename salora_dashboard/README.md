@@ -23,3 +23,5 @@ npm run build
 ```
 
 تُكتب الملفات الناتجة داخل `dist/`. لا تستخدم اللوحة Mock Data عند فشل الـ Backend؛ تعرض Loading/Empty/Error states ولا تعتبر العملية ناجحة إلا بعد نجاح API.
+
+[دليل تشغيل Salora بالكامل](../README.md)
