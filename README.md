@@ -23,6 +23,20 @@ flowchart LR
 3. The customer submits evidence of a manual transfer for review. The demo does not process card payments.
 4. Users can track status changes, request modifications and review completed bookings.
 
+## Get the source on Windows
+
+To work with just the three applications and avoid long media paths, use a sparse checkout from a short parent directory.
+
+```powershell
+git clone --filter=blob:none --no-checkout https://github.com/Maan-Alshareef/Salora.git
+cd Salora
+git sparse-checkout init --cone
+git sparse-checkout set salora_app salora_backend_api salora_dashboard
+git checkout main
+```
+
+For a full clone on Windows, use `git clone -c core.longpaths=true https://github.com/Maan-Alshareef/Salora.git` instead. This setting applies only to that clone.
+
 ## Run locally
 
 Start with the API, then open a separate terminal for each client. The commands below assume a fresh clone and start at the repository root. Keep existing local configuration files if you already have a working setup.
@@ -86,5 +100,4 @@ For a manual check, submit a booking as a customer, open the same venue as its o
 ## Configuration notes
 
 - The [server notification guide](salora_backend_api/FIREBASE_SERVER_SETUP.txt) covers Firebase server configuration. Keep service-account files and signing keys outside version control.
-- The supplied venue images are project assets. The component guides describe the runtime setup.
 - This is a university project. Use a separate local database for its sample accounts and data.
